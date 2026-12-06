@@ -1,0 +1,47 @@
+flowchart TD
+    A([🚀 Start]) --> INIT
+
+    INIT["🔧 Init\nempty_count = 0"]
+    INIT --> B
+
+    B["📦 Step Motor\nMove 1 Unit\n(向 End Stop 前进)"]
+    B --> C{End Stop\nTriggered?}
+    C -- No --> B
+    C -- Yes --> D
+
+    D["✅ Position Reached\n(到达目标位置)"]
+    D --> E
+
+    E["🎨 Color Sensing\n执行颜色检测"]
+    E --> F
+
+    F{Color Result\n= Empty?}
+
+    F -- No --> RESET["empty_count = 0\n记录颜色结果"]
+    F -- Yes --> INC["empty_count += 1"]
+
+    INC --> STOP_CHECK{empty_count\n≥ 10?}
+    STOP_CHECK -- Yes --> N
+    STOP_CHECK -- No --> SERVO
+
+    RESET --> SERVO
+
+    SERVO["🔄 Servo Motor\n旋转到目标角度\n(based on Color Result)"]
+    SERVO --> WAIT["⏱️ 等待 0.5s\n(确保 Servo 到位)"]
+    WAIT --> STEP_NEXT
+
+    STEP_NEXT["➡️ Step Motor\nMove to Next Unit"]
+    STEP_NEXT --> B
+
+    N([🏁 End\n连续 10 次 Empty，判定完成])
+
+    style A fill:#4CAF50,color:#fff
+    style N fill:#F44336,color:#fff
+    style INIT fill:#607D8B,color:#fff
+    style D fill:#2196F3,color:#fff
+    style E fill:#9C27B0,color:#fff
+    style SERVO fill:#FF9800,color:#fff
+    style WAIT fill:#FF9800,color:#fff
+    style INC fill:#f44336,color:#fff
+    style STOP_CHECK fill:#f44336,color:#fff
+    style RESET fill:#4CAF50,color:#fff
