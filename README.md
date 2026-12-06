@@ -4,6 +4,11 @@
 
 [![Build firmware](https://github.com/moonLeak/magic-sorter/actions/workflows/build.yml/badge.svg)](https://github.com/moonLeak/magic-sorter/actions/workflows/build.yml)
 
+<p align="center">
+  <a href="media/demo.mp4"><img src="media/demo-preview.gif" alt="Magic Sorter demo" width="480"></a>
+  <br><sub><a href="media/demo.mp4">▶ Click to watch the full demo video (51 s, with sound)</a></sub>
+</p>
+
 A desktop machine that sorts Skittles and M&M's by color. An AS7341 10-channel spectral sensor reads each candy, a Gaussian Naive Bayes classifier running on the ESP32 decides the color, and a servo steers the candy to one of six outlets. A stepper-driven rotating ring feeds candies one at a time.
 
 ![Magic Sorter](media/machine-overview.jpg)

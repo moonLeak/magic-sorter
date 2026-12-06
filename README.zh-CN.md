@@ -4,6 +4,11 @@
 
 [![Build firmware](https://github.com/moonLeak/magic-sorter/actions/workflows/build.yml/badge.svg)](https://github.com/moonLeak/magic-sorter/actions/workflows/build.yml)
 
+<p align="center">
+  <a href="media/demo.mp4"><img src="media/demo-preview.gif" alt="Magic Sorter demo" width="480"></a>
+  <br><sub><a href="media/demo.mp4">▶ 点击观看完整演示视频（51 秒，有声）</a></sub>
+</p>
+
 一台桌面分拣机，可按颜色分拣 Skittles 和 M&M's。AS7341 十通道光谱传感器读取每颗糖果，ESP32 上运行的高斯朴素贝叶斯分类器判定颜色，舵机把糖果导向六个出口之一，步进电机驱动的旋转环负责逐颗送料。
 
 ![Magic Sorter](media/machine-overview.jpg)
